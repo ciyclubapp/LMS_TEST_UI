@@ -54,7 +54,9 @@ Lessons are samples. Only Python level 2 mission 9 and Scratch level 1 mission 3
 
 ## Live site
 
-GitHub Pages serves the `docs/` folder, with no workflow. After a change, run `npm run build:pages`, then commit and push `docs/`. Do not edit the files in `docs/` by hand.
+https://ciyclubapp.github.io/LMS_TEST_UI/
+
+GitHub Pages publishes this branch, with no workflow file. The page at the top of the repository opens the built site in `docs/`. After a change, run `npm run build:pages`, then commit and push `docs/`. Do not edit the files in `docs/` by hand.
 
 ## Licences
 

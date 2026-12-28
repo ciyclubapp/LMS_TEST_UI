@@ -1,0 +1,95 @@
+@import '@fontsource-variable/grandstander/wght.css';
+@import '@fontsource-variable/nunito/wght.css';
+@import '@fontsource-variable/fira-code/wght.css';
+@import 'tailwindcss';
+@import './styles/scenes.css';
+@import './styles/panda.css';
+@import './styles/blockly.css';
+
+/* StudentPortal sets --lab, --deep, --soft, --accent, --on and --step for the lab on screen.
+   Everything below is mixed from those, so a new lab needs no new CSS. */
+@theme inline {
+  --font-sans: 'Nunito Variable', system-ui, sans-serif;
+  --font-display: 'Grandstander Variable', 'Nunito Variable', system-ui, sans-serif;
+  --font-mono: 'Fira Code Variable', ui-monospace, Menlo, monospace;
+
+  --color-lab: var(--lab);
+  --color-deep: var(--deep);
+  --color-accent: var(--accent);
+  --color-on: var(--on);
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-card-2: var(--card-2);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-strong: var(--strong);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-night: #17202e;
+  --color-editor: #10182b;
+
+  --animate-bob: bob 3.2s ease-in-out infinite;
+  --animate-pop: pop 0.5s cubic-bezier(0.3, 1.7, 0.5, 1) both;
+  --animate-fill: fill 1s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+  --animate-dialog: dialog 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+  --animate-ring: ring 1.6s ease-out infinite;
+  --animate-climb: climb 2.8s ease-in-out infinite;
+  --animate-hop: hop-up 0.55s;
+  --animate-shake: shake 0.45s;
+  --animate-drift: drift 26s linear infinite alternate;
+  --animate-leaf: leaf 3s ease-in-out infinite alternate;
+}
+
+@keyframes bob { 50% { transform: translateY(-10px); } }
+@keyframes pop { from { transform: scale(0.4); opacity: 0; } }
+@keyframes fill { from { transform: scaleX(0); } }
+@keyframes rise { from { transform: translateY(100%); } }
+@keyframes dialog { from { transform: translateY(60px) scale(0.92); opacity: 0; } }
+@keyframes ring { to { transform: scale(1.45); opacity: 0; } }
+@keyframes climb { 0%, 100% { transform: translateY(10px) rotate(-2deg); } 50% { transform: translateY(-18px) rotate(2deg); } }
+@keyframes hop-up { 40% { transform: translateY(-70px) rotate(-8deg); } }
+@keyframes shake { 20% { translate: -9px; } 40% { translate: 8px; } 60% { translate: -6px; } 80% { translate: 4px; } }
+@keyframes drift { to { transform: translateX(110px); } }
+@keyframes leaf { from { rotate: -6deg; } to { rotate: 8deg; } }
+
+.portal {
+  color-scheme: light dark;
+  --page: light-dark(var(--soft), color-mix(in oklab, var(--deep) 45%, #07090f));
+  --card: light-dark(#fff, color-mix(in oklab, var(--deep) 38%, #141a26));
+  --card-2: light-dark(color-mix(in oklab, var(--soft) 60%, #fff), color-mix(in oklab, var(--deep) 60%, #1a2233));
+  --ink: light-dark(#17202e, #f4f7ff);
+  --mute: light-dark(#4a5669, #b9c3d6);
+  --strong: light-dark(var(--deep), color-mix(in oklab, var(--lab) 42%, #fff));
+  --line: light-dark(color-mix(in oklab, var(--lab) 28%, #fff), color-mix(in oklab, var(--lab) 40%, #141a26));
+  /* Outline of the panda's speech bubble */
+  --edge: light-dark(var(--deep), color-mix(in oklab, var(--lab) 75%, #fff));
+}
+
+/* The portal follows the device. data-theme on <html> overrides it. */
+:root[data-theme='light'] .portal { color-scheme: light; }
+:root[data-theme='dark'] .portal { color-scheme: dark; }
+
+@layer base {
+  body { margin: 0; }
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; text-wrap: balance; }
+  :focus-visible { outline: 4px solid var(--accent); outline-offset: 3px; }
+}
+
+@utility wrap {
+  width: min(1240px, 100% - 40px);
+  margin-inline: auto;
+  @media (width < 40rem) { width: calc(100% - 32px); }
+}
+
+/* A new lab opens as a circle that grows from the spot that was pressed. */
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: reveal 0.6s cubic-bezier(0.5, 0, 0.3, 1); }
+@keyframes reveal {
+  from { clip-path: circle(0 at var(--press-x, 50%) var(--press-y, 0)); }
+  to { clip-path: circle(150vmax at var(--press-x, 50%) var(--press-y, 0)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}

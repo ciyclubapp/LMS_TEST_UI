@@ -1,0 +1,17 @@
+/* Pixel's small movements. The parts are named in components/Panda.tsx. */
+.panda-blink, .panda-wave, .panda-fist, .panda-cheer-left, .panda-cheer-right, .panda-head { transform-box: fill-box; }
+.panda-blink { transform-origin: center; animation: panda-blink 4.2s infinite; }
+.panda-head { transform-origin: 50% 90%; animation: panda-tilt 3.6s ease-in-out infinite; }
+.panda-wave { transform-origin: 0 100%; animation: panda-wave 0.7s ease-in-out infinite alternate; }
+.panda-fist { transform-origin: 0 100%; animation: panda-fist 0.5s ease-in-out infinite alternate; }
+.panda-cheer-left { transform-origin: 100% 100%; animation: panda-cheer 0.35s infinite alternate; }
+.panda-cheer-right { transform-origin: 0 100%; animation: panda-cheer 0.35s infinite alternate; }
+
+/* On the Scratch stage only the student's blocks move the panda. */
+.panda-still * { animation: none !important; }
+
+@keyframes panda-blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(0.08); } }
+@keyframes panda-tilt { 25% { transform: rotate(4deg); } 75% { transform: rotate(-4deg); } }
+@keyframes panda-wave { to { transform: rotate(-24deg); } }
+@keyframes panda-fist { to { transform: translateY(-10px) rotate(-10deg); } }
+@keyframes panda-cheer { to { transform: translateY(-9px); } }

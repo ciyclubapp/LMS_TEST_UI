@@ -1,0 +1,4 @@
+/* Blockly draws its own list of block drawers. These rules make it big enough to tap. */
+.block-area .blocklyToolbox { padding: 6px 0; }
+.block-area .blocklyToolboxCategory { height: auto; min-height: 44px; display: flex; align-items: center; }
+.block-area .blocklyToolboxCategoryLabel { font: 800 15px var(--font-sans); }

@@ -52,6 +52,10 @@ Lessons are samples. Only Python level 2 mission 9 and Scratch level 1 mission 3
 - Unfinished code is kept in the browser. To keep it on the server, change `src/state/drafts.ts`.
 - The browser checks the lessons, so the server should not treat a finished lesson as proof for a certificate.
 
+## Live site
+
+GitHub Pages serves the `docs/` folder, with no workflow. After a change, run `npm run build:pages`, then commit and push `docs/`. Do not edit the files in `docs/` by hand.
+
 ## Licences
 
 Skulpt (MIT, and PSF for its Python library), Blockly (Apache 2.0), CodeMirror (MIT). The fonts Grandstander, Nunito and Fira Code use the SIL Open Font Licence. The panda and the lab pictures are original drawings.

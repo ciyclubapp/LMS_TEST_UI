@@ -37,6 +37,8 @@ export function ScratchWorkbench({ start, draftKey, onReport }: Props) {
   const report = useRef(onReport);
   const [sprite, setSprite] = useState(NEW_SPRITE);
   const [running, setRunning] = useState(false);
+  /** The on-screen keys show only when the student's blocks listen for a key. */
+  const [usesKeys, setUsesKeys] = useState(false);
 
   useEffect(() => {
     report.current = onReport;
@@ -52,18 +54,16 @@ export function ScratchWorkbench({ start, draftKey, onReport }: Props) {
 
   useEffect(() => {
     const small = innerWidth < 700;
-    const { theme } = document.documentElement.dataset;
-    const dark = theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
     const ws = Blockly.inject(host.current!, {
       toolbox: TOOLBOX,
-      theme: blockTheme(Blockly, dark),
+      theme: blockTheme(Blockly),
       renderer: 'zelos',
       media: `${import.meta.env.BASE_URL}blockly-media/`,
       sounds: false,
       trashcan: true,
       move: { scrollbars: true, drag: true, wheel: true },
       zoom: { controls: true, wheel: false, startScale: small ? 0.62 : 0.8, minScale: 0.4, maxScale: 1.4 },
-      grid: { spacing: 28, length: 3, colour: dark ? '#44352a' : '#e9d6c0', snap: false },
+      grid: { spacing: 28, length: 3, colour: '#e9d6c0', snap: false },
     });
     workspace.current = ws;
     runner.current = new BlockRunner(ws, setSprite);
@@ -86,6 +86,9 @@ export function ScratchWorkbench({ start, draftKey, onReport }: Props) {
       saveDraft(draftKey, Blockly.serialization.workspaces.save(ws));
       tell(false);
     });
+    const lookForKeys = () => setUsesKeys(ws.getTopBlocks().some((block) => block.type === 'e_key'));
+    lookForKeys();
+    ws.addChangeListener(lookForKeys);
     const watch = new ResizeObserver(() => Blockly.svgResize(ws));
     watch.observe(host.current!);
 
@@ -123,12 +126,6 @@ export function ScratchWorkbench({ start, draftKey, onReport }: Props) {
 
   const left = 50 + sprite.x / 4.8;
   const top = 50 - sprite.y / 3.6;
-  const readings = [
-    ['x', Math.round(sprite.x)],
-    ['y', Math.round(sprite.y)],
-    ['turn', Math.round(((sprite.direction % 360) + 360) % 360)],
-    ['size', `${Math.round(sprite.size)}%`],
-  ];
 
   return (
     <>
@@ -154,11 +151,11 @@ export function ScratchWorkbench({ start, draftKey, onReport }: Props) {
             <button
               type="button"
               onClick={go}
-              className={`flex h-11 cursor-pointer items-center gap-2 rounded-full px-4 font-display text-lg font-extrabold text-[#0f4a27] ${running ? 'bg-[#3ddc97]' : 'bg-[#d3f3dd] hover:bg-[#b7ebc7]'}`}
+              className={`flex h-11 cursor-pointer items-center gap-2 rounded-full px-4 font-display text-lg font-bold text-[#0f4a27] ${running ? 'bg-[#3ddc97]' : 'bg-[#d3f3dd] hover:bg-[#b7ebc7]'}`}
             >
-              <Icon name="flag" /> <span className="pt-1">Go</span>
+              <Icon name="flag" /> <span>Go</span>
             </button>
-            <button type="button" aria-label="Stop" title="Stop" onClick={stop} className={`${iconButton} !text-[light-dark(#d0342a,#ff8378)]`}><Icon name="stop" /></button>
+            <button type="button" aria-label="Stop" title="Stop" onClick={stop} className={`${iconButton} !text-[#d0342a]`}><Icon name="stop" /></button>
           </>
         }
       >
@@ -176,7 +173,7 @@ export function ScratchWorkbench({ start, draftKey, onReport }: Props) {
         >
           <StageScene scene={sprite.scene} />
           {sprite.score !== null && (
-            <output className="absolute top-2.5 left-2.5 rounded-xl bg-white px-3 pt-1.5 pb-1 font-display font-extrabold text-night">Score {sprite.score}</output>
+            <output className="absolute top-2.5 left-2.5 rounded-xl bg-white px-3 py-1 font-display font-bold text-night">Score {sprite.score}</output>
           )}
           <button
             type="button"
@@ -195,28 +192,20 @@ export function ScratchWorkbench({ start, draftKey, onReport }: Props) {
           </button>
           {sprite.saying && (
             <p
-              className="absolute max-w-[46%] -translate-x-1/2 -translate-y-full rounded-2xl border-3 border-night bg-white px-3 py-1.5 text-center font-display text-[15px]/tight font-extrabold text-night"
+              className="absolute max-w-[46%] -translate-x-1/2 -translate-y-full rounded-2xl border-3 border-night bg-white px-3 py-1.5 text-center font-display text-[15px]/tight font-bold text-night"
               style={{ left: `${Math.max(24, Math.min(76, left))}%`, top: `${Math.max(16, top - (105 * sprite.size) / 360)}%` }}
             >
               {sprite.saying}
             </p>
           )}
         </div>
-        <div role="group" aria-label="Keys for the stage" className="flex flex-wrap justify-center gap-2 p-3">
+        {usesKeys && <div role="group" aria-label="Keys for the stage" className="flex flex-wrap justify-center gap-2 p-3">
           {KEYS.map(([key, label]) => (
-            <button key={key} type="button" onClick={() => runner.current?.pressKey(key)} className="min-h-11 min-w-14.5 cursor-pointer rounded-[14px] bg-card-2 px-3 pt-0.5 font-display text-sm font-extrabold text-strong active:bg-accent active:text-night">
+            <button key={key} type="button" onClick={() => runner.current?.pressKey(key)} className="min-h-11 min-w-14.5 cursor-pointer rounded-[14px] bg-card-2 px-3 font-display text-sm font-bold text-strong active:bg-accent active:text-night">
               {label}
             </button>
           ))}
-        </div>
-        <dl className="mx-3 mt-auto mb-3.5 grid grid-cols-4 gap-2">
-          {readings.map(([name, value]) => (
-            <div key={name} className="flex flex-col-reverse rounded-[14px] bg-card-2 px-1.5 pt-2 pb-1.5 text-center">
-              <dt className="text-sm text-mute">{name}</dt>
-              <dd className="font-display text-xl font-extrabold text-strong">{value}</dd>
-            </div>
-          ))}
-        </dl>
+        </div>}
       </Pane>
     </>
   );

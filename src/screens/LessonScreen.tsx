@@ -26,7 +26,7 @@ export default function LessonScreen({ lab, level, mission, lesson }: Props) {
   const content = getLesson(lab.id, level, mission, lesson);
   const lessons = lessonCount(lab.id, level, mission);
   const done = portal.lessonsDone(lab.id, level, mission);
-  const [won, setWon] = useState<{ isNew: boolean } | null>(null);
+  const [won, setWon] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -35,7 +35,7 @@ export default function LessonScreen({ lab, level, mission, lesson }: Props) {
     clearTimeout(timer.current);
     timer.current = setTimeout(() => {
       portal.finishLesson(lab.id, level, mission, lesson);
-      setWon({ isNew: lesson > done });
+      setWon(true);
     }, delay);
   };
 
@@ -45,7 +45,7 @@ export default function LessonScreen({ lab, level, mission, lesson }: Props) {
         <Link to={paths.level(lab.id, level)} className={crumb}>
           <Icon name="back" /> Mission {mission}: {getMission(lab.id, level, mission).name}
         </Link>
-        <nav aria-label="Lessons in this mission" className="flex flex-wrap gap-2 font-display font-extrabold">
+        <nav aria-label="Lessons in this mission" className="flex flex-wrap gap-2 font-display font-bold">
           {Array.from({ length: lessons }, (_, i) => {
             const n = i + 1;
             const shape = 'grid h-11 min-w-11 place-items-center rounded-full px-3';
@@ -66,7 +66,7 @@ export default function LessonScreen({ lab, level, mission, lesson }: Props) {
         <Workshop lesson={content} level={level} doneBefore={lesson <= done} draftKey={`${lab.id}-${level}-${mission}-${lesson}`} onWin={() => win(900)} />
       )}
 
-      {won && <WinDialog lab={lab} level={level} mission={mission} lesson={lesson} isNew={won.isNew} onStay={() => setWon(null)} />}
+      {won && <WinDialog lab={lab} level={level} mission={mission} lesson={lesson} onStay={() => setWon(false)} />}
     </div>
   );
 }
@@ -148,7 +148,7 @@ function QuizLesson({ quiz, onRight }: { quiz: Quiz; onRight: () => void }) {
   return (
     <div className="m-auto grid w-full max-w-[860px] gap-5 rounded-[30px] bg-card p-[clamp(20px,4vw,40px)]">
       <div>
-        <h1 className="text-[clamp(28px,4vw,42px)] font-black text-strong">{quiz.title}</h1>
+        <h1 className="text-[clamp(28px,4vw,42px)] font-bold text-strong">{quiz.title}</h1>
         <p className="mt-2 text-lg">{quiz.text}</p>
       </div>
       <PythonCode code={quiz.code} />
@@ -158,7 +158,7 @@ function QuizLesson({ quiz, onRight }: { quiz: Quiz; onRight: () => void }) {
             key={option}
             type="button"
             onClick={() => pick(i)}
-            className={`min-h-18 cursor-pointer rounded-[20px] border-4 px-3 pt-1.5 pb-0.5 font-display text-xl font-extrabold transition-[translate] ${
+            className={`min-h-18 cursor-pointer rounded-[20px] border-4 px-3 py-1 font-display text-xl font-bold transition-[translate] ${
               right && i === picked
                 ? 'border-[#1a7a42] bg-[#1a7a42] text-white'
                 : wrong.includes(i)

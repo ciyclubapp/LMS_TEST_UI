@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 
 export type PandaFace = 'happy' | 'calm' | 'push';
-export type PandaPose = 'stand' | 'cheer' | 'fist' | 'climb';
+export type PandaPose = 'stand' | 'cheer' | 'fist';
 
-const FUR = '#1d2333';
+const FUR = '#16263a';
 
 const EYES: Record<PandaFace, ReactNode> = {
   happy: <path d="M64 86q8-10 16 0M120 86q8-10 16 0" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" />,
@@ -67,36 +67,20 @@ const ARMS: Record<PandaPose, ReactNode> = {
       <g className="panda-fist"><Limb d="M146 154Q172 156 166 122" /></g>
     </>
   ),
-  climb: (
-    <>
-      <Limb d="M58 152Q30 146 12 128" />
-      <Limb d="M60 172Q34 178 12 172" />
-    </>
-  ),
 };
 
-/** Pixel the panda. The scarf takes the lab's accent colour, or --scarf when it is set. */
+/** Pixel, the CIY Club panda. The scarf is always yellow, except on the Scratch stage, where blocks can change it. */
 export function Panda({ face = 'happy', pose = 'stand', className = '' }: { face?: PandaFace; pose?: PandaPose; className?: string }) {
   const scarf = 'var(--scarf, var(--accent))';
   return (
     <svg className={`block overflow-visible ${className}`} viewBox="0 0 200 240" aria-hidden="true">
-      {pose !== 'climb' && <ellipse cx="100" cy="233" rx="66" ry="6" opacity=".16" />}
+      <ellipse cx="100" cy="233" rx="66" ry="6" opacity=".16" />
       <ellipse cx="100" cy="172" rx="55" ry="54" fill="#fff" />
       <path d="M126 125a55 54 0 0 1-26 101a62 70 0 0 0 26-101z" fill="#d6deec" />
-      {pose === 'climb' ? (
-        <>
-          <Limb d="M74 206Q42 214 14 210" />
-          <ellipse cx="126" cy="214" rx="24" ry="18" fill={FUR} />
-          <ellipse cx="128" cy="217" rx="10" ry="8" fill="#5a6280" />
-        </>
-      ) : (
-        <>
-          <ellipse cx="68" cy="216" rx="25" ry="19" fill={FUR} />
-          <ellipse cx="132" cy="216" rx="25" ry="19" fill={FUR} />
-          <ellipse cx="66" cy="219" rx="11" ry="9" fill="#5a6280" />
-          <ellipse cx="134" cy="219" rx="11" ry="9" fill="#5a6280" />
-        </>
-      )}
+      <ellipse cx="68" cy="216" rx="25" ry="19" fill={FUR} />
+      <ellipse cx="132" cy="216" rx="25" ry="19" fill={FUR} />
+      <ellipse cx="66" cy="219" rx="11" ry="9" fill="#5a6280" />
+      <ellipse cx="134" cy="219" rx="11" ry="9" fill="#5a6280" />
       {ARMS[pose]}
       <path d="M55 137q45 24 90 0l3 15q-48 26-96 0z" fill={scarf} />
       <path d="M118 152l14 34 14-8-12-32z" fill={scarf} />

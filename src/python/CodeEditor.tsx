@@ -13,8 +13,6 @@ export interface CodeEditorHandle {
   undo: () => void;
   redo: () => void;
   replace: (code: string) => void;
-  /** Adds a line of code under the line the student is on. */
-  addLine: (code: string) => void;
   markLine: (line: number) => void;
 }
 
@@ -119,14 +117,6 @@ export function CodeEditor({ ref, initial, onChange, onRun }: Props) {
       redo: () => { redo(editor()); editor().focus(); },
       replace: (code) => {
         editor().dispatch({ changes: { from: 0, to: editor().state.doc.length, insert: code }, selection: { anchor: 0 }, scrollIntoView: true });
-      },
-      addLine: (code) => {
-        const { state } = editor();
-        const line = state.doc.lineAt(state.selection.main.head);
-        const indent = line.text.match(/^ */)![0] + (/:\s*$/.test(line.text) ? '    ' : '');
-        const insert = line.text.trim() ? `\n${indent}${code}` : code;
-        editor().dispatch({ changes: { from: line.to, insert }, selection: { anchor: line.to + insert.length }, scrollIntoView: true });
-        editor().focus();
       },
       markLine: (line) => editor().dispatch({ effects: setBadLine.of(line) }),
     };

@@ -27,7 +27,7 @@ export function MissionDialog({ lab, level, mission, onClose }: Props) {
     <Dialog labelledBy="mission-title" onClose={onClose}>
       <div className="relative bg-lab py-6 pr-20 pl-7 text-on">
         <p>Mission {mission}</p>
-        <h2 id="mission-title" className="text-4xl font-black">{name}</h2>
+        <h2 id="mission-title" className="text-4xl font-bold">{name}</h2>
         <p className="mt-1.5">{locked ? `Finish mission ${mission - 1} to open this one.` : goal}</p>
         <button type="button" onClick={onClose} aria-label="Close" className="absolute top-4 right-4 grid size-12 cursor-pointer place-items-center rounded-full bg-deep text-white">
           <Icon name="close" />
@@ -47,10 +47,10 @@ export function MissionDialog({ lab, level, mission, onClose }: Props) {
                   <Icon name={lesson.kind} />
                 </span>
                 <span>
-                  <strong className="block font-display text-lg/tight font-extrabold">{lesson.title}</strong>
+                  <strong className="block font-display text-lg/tight font-bold">{lesson.title}</strong>
                   <small className="text-sm text-mute">{LESSON_KINDS[lesson.kind]}</small>
                 </span>
-                <span className={`flex items-center gap-1 text-sm ${state === 'done' ? 'text-[light-dark(#1a7a42,#6fe0a0)]' : 'text-mute'}`}>
+                <span className={`flex items-center gap-1 text-sm ${state === 'done' ? 'text-[#1a7a42]' : 'text-mute'}`}>
                   {state === 'done' ? <><Icon name="check" /> Done</> : state === 'next' ? 'Next' : <Icon name="lock" className="size-5" />}
                 </span>
               </>

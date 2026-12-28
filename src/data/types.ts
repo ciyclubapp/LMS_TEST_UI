@@ -1,7 +1,7 @@
 export type OpenLabId = 'python' | 'scratch';
 export type LabId = OpenLabId | 'web' | 'robot' | 'game' | 'ai' | 'circuit' | 'maker';
 
-/** Every colour on a lab's screens comes from these six. */
+/** A lab's own colours. Everything else is the same CIY Club brand on every screen. */
 export interface LabTheme {
   /** Main lab colour */
   lab: string;
@@ -9,8 +9,6 @@ export interface LabTheme {
   deep: string;
   /** Pale page background */
   soft: string;
-  /** Buttons, progress and the panda's scarf */
-  accent: string;
   /** Text on the main lab colour */
   on: string;
   /** Staircase colour. White text must be readable on it. */
@@ -81,7 +79,7 @@ export interface PythonLesson extends LessonBase {
 export interface BlocksLesson extends LessonBase {
   type: 'blocks';
   kind: Exclude<LessonKind, 'quiz'>;
-  start: 'steps' | 'runaway' | 'flag' | 'show';
+  start: 'steps' | 'runaway' | 'flag';
   hint: string;
   steps: Step<BlocksReport>[];
 }

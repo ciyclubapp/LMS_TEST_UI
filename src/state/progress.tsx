@@ -1,12 +1,7 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
-import { labLessons, lessonCount, levelLessons, missionCount } from '../data/curriculum';
-import { getLab, LABS } from '../data/labs';
+import { lessonCount, levelLessons, missionCount } from '../data/curriculum';
+import { getLab } from '../data/labs';
 import type { LabId, Progress, Student } from '../data/types';
-
-/** "auto" reads the mood from progress. The other two are for reviewing the design. */
-export type PandaMood = 'auto' | 'good' | 'push';
-
-const STARS_PER_LESSON = 5;
 
 export function readProgress(progress: Progress) {
   const lessonsDone = (lab: LabId, level: number, mission: number) => progress[lab]?.[level]?.[mission] ?? 0;
@@ -42,14 +37,11 @@ export function readProgress(progress: Progress) {
     return { level, mission, lesson, count };
   };
 
-  const stars = STARS_PER_LESSON * LABS.filter((lab) => lab.open).reduce((n, lab) => n + labDone(lab.id), 0);
-
-  return { lessonsDone, missionDone, levelDone, labDone, currentMission, currentLevel, nextLesson, stars, labLessons };
+  return { lessonsDone, missionDone, levelDone, labDone, currentMission, currentLevel, nextLesson };
 }
 
 interface PortalState extends ReturnType<typeof readProgress> {
   student: Student;
-  mood: PandaMood;
   finishLesson: (lab: LabId, level: number, mission: number, lesson: number) => void;
   onSignOut?: () => void;
 }
@@ -72,13 +64,12 @@ export interface LessonDone {
 interface ProviderProps {
   student: Student;
   initialProgress: Progress;
-  mood: PandaMood;
   onLessonDone?: (done: LessonDone, progress: Progress) => void;
   onSignOut?: () => void;
   children: ReactNode;
 }
 
-export function PortalProvider({ student, initialProgress, mood, onLessonDone, onSignOut, children }: ProviderProps) {
+export function PortalProvider({ student, initialProgress, onLessonDone, onSignOut, children }: ProviderProps) {
   const [progress, setProgress] = useState(initialProgress);
 
   const finishLesson = useCallback(
@@ -95,8 +86,8 @@ export function PortalProvider({ student, initialProgress, mood, onLessonDone, o
   );
 
   const value = useMemo(
-    () => ({ ...readProgress(progress), student, mood, finishLesson, onSignOut }),
-    [progress, student, mood, finishLesson, onSignOut],
+    () => ({ ...readProgress(progress), student, finishLesson, onSignOut }),
+    [progress, student, finishLesson, onSignOut],
   );
   return <PortalContext value={value}>{children}</PortalContext>;
 }

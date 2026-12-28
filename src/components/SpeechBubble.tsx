@@ -21,13 +21,13 @@ export function SpeechBubble({ title, text, push, tail = 'down', className = '' 
       role="status"
       // A new message pops in again.
       key={title + text}
-      className={`animate-pop relative rounded-3xl border-4 border-edge px-4 py-3 font-display text-lg/tight font-extrabold ${
+      className={`animate-pop relative rounded-3xl border-4 border-night px-4 py-3 font-display text-lg/tight font-bold ${
         push ? 'bg-accent text-night' : 'bg-card text-ink'
       } ${className}`}
     >
       {title}
       {text && <small className={`mt-1 block font-sans text-[15px]/snug font-bold ${push ? '' : 'text-mute'}`}>{text}</small>}
-      <span aria-hidden="true" className={`absolute size-[18px] border-r-4 border-b-4 border-edge bg-inherit ${TAIL[tail]}`} />
+      <span aria-hidden="true" className={`absolute size-[18px] border-r-4 border-b-4 border-night bg-inherit ${TAIL[tail]}`} />
     </div>
   );
 }

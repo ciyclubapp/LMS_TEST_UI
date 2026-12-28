@@ -22,8 +22,7 @@ export function talkAbout(portal: ReturnType<typeof usePortal>, lab: OpenLabId, 
   if (left <= 0) return { face: 'happy', pose: 'cheer', title: `You finished it, ${name}!`, text: 'Every mission is done.' };
 
   const slowStart = level === portal.currentLevel(lab) && level === 1 && portal.levelDone(lab, level) < 12;
-  const needsPush = portal.mood === 'push' || (portal.mood === 'auto' && slowStart);
-  if (needsPush) {
+  if (slowStart) {
     return {
       face: 'push', pose: 'fist', push: true,
       title: `Hey, ${name}, you can do it!`,
@@ -32,7 +31,7 @@ export function talkAbout(portal: ReturnType<typeof usePortal>, lab: OpenLabId, 
   }
   return {
     face: 'happy', pose: 'stand',
-    title: screen === 'level' ? `Great climbing, ${name}!` : `Looking good, ${name}!`,
-    text: `Only ${plural(left, 'mission')} to the top.`,
+    title: screen === 'level' ? `Great work, ${name}!` : `Looking good, ${name}!`,
+    text: `Only ${plural(left, 'mission')} to go in this level.`,
   };
 }

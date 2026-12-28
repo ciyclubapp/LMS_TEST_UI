@@ -110,27 +110,9 @@ export const STARTS = {
     { type: 'c_forever', inputs: { DO: { block: chain([{ type: 'm_move', inputs: { N: n(14) } }, { type: 'l_colour' }]) } } },
   ]),
   flag: chain([{ type: 'e_flag' }]),
-  show: chain([
-    { type: 'e_flag' },
-    { type: 'l_say', inputs: { S: words('Watch me dance!'), T: n(1.5) } },
-    {
-      type: 'c_repeat',
-      inputs: {
-        N: n(12),
-        DO: {
-          block: chain([
-            { type: 'm_move', inputs: { N: n(36) } },
-            { type: 'm_right', inputs: { N: n(30) } },
-            { type: 'l_colour' },
-            { type: 's_note', fields: { P: 'E' } },
-          ]),
-        },
-      },
-    },
-  ]),
 };
 
-export function blockTheme(Blockly: typeof BlocklyNS, dark: boolean) {
+export function blockTheme(Blockly: typeof BlocklyNS) {
   const styles = Object.fromEntries(
     Object.entries(COLOURS).map(([name, [colourPrimary, colourSecondary, colourTertiary]]) => [
       name,
@@ -138,13 +120,11 @@ export function blockTheme(Blockly: typeof BlocklyNS, dark: boolean) {
     ]),
   );
   const slot = { colourPrimary: '#fff', colourSecondary: '#fff', colourTertiary: '#8593a8', hat: '' };
-  return Blockly.Theme.defineTheme(dark ? 'ciy-dark' : 'ciy-light', {
-    name: dark ? 'ciy-dark' : 'ciy-light',
+  return Blockly.Theme.defineTheme('ciy-club', {
+    name: 'ciy-club',
     base: Blockly.Themes.Zelos,
     blockStyles: { ...styles, math_blocks: slot, text_blocks: slot },
     fontStyle: { family: "'Nunito Variable', sans-serif", weight: '800', size: 12 },
-    componentStyles: dark
-      ? { workspaceBackgroundColour: '#1b1410', toolboxBackgroundColour: '#2a1e15', toolboxForegroundColour: '#fff', flyoutBackgroundColour: '#33261b', flyoutForegroundColour: '#fff', flyoutOpacity: 1, scrollbarColour: '#c9a888' }
-      : { workspaceBackgroundColour: '#fffaf4', toolboxBackgroundColour: '#fff', toolboxForegroundColour: '#331500', flyoutBackgroundColour: '#ffeedb', flyoutForegroundColour: '#331500', flyoutOpacity: 1, scrollbarColour: '#c9a888' },
+    componentStyles: { workspaceBackgroundColour: '#fffaf4', toolboxBackgroundColour: '#fff', toolboxForegroundColour: '#331500', flyoutBackgroundColour: '#ffeedb', flyoutForegroundColour: '#331500', flyoutOpacity: 1, scrollbarColour: '#c9a888' },
   });
 }

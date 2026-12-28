@@ -22,7 +22,7 @@ export interface Sprite {
 export const NEW_SPRITE: Sprite = {
   x: 0, y: 0, direction: 90, size: 100, scarf: 0, face: 'calm', scene: 'meadow', visible: true, saying: null, score: null,
 };
-export const SCARF_COLOURS = ['#22b8c7', '#e2466f', '#ffd43b', '#3ddc97', '#8c5cf5', '#ff7a45'];
+export const SCARF_COLOURS = ['#ffcf33', '#22b8c7', '#e2466f', '#3ddc97', '#8c5cf5', '#ff7a45'];
 
 const EDGE_X = 205;
 const EDGE_Y = 145;

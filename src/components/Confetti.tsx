@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-const COLOURS = ['var(--lab)', 'var(--accent)', '#ff6b57', '#3ddc97', '#8c5cf5'];
+const COLOURS = ['#1b9fd4', '#ffcf33', '#07405f', '#8fd3f0'];
 
 export function Confetti() {
   const ref = useRef<HTMLDivElement>(null);

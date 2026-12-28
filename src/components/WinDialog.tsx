@@ -15,12 +15,10 @@ interface Props {
   level: number;
   mission: number;
   lesson: number;
-  /** False when the student had finished this lesson before. */
-  isNew: boolean;
   onStay: () => void;
 }
 
-export function WinDialog({ lab, level, mission, lesson, isNew, onStay }: Props) {
+export function WinDialog({ lab, level, mission, lesson, onStay }: Props) {
   const { student } = usePortal();
   const lessons = lessonCount(lab.id, level, mission);
   const missionOver = lesson >= lessons;
@@ -37,7 +35,7 @@ export function WinDialog({ lab, level, mission, lesson, isNew, onStay }: Props)
   }
   if (levelOver) {
     title = labOver ? `You finished ${lab.name}!` : 'Level complete!';
-    text = labOver ? 'Every level is done. What a climb!' : `Level ${level + 1} is open.`;
+    text = labOver ? 'Every level is done. You finished the whole lab!' : `Level ${level + 1} is open.`;
     next = { to: paths.lab(lab.id), label: 'See my levels' };
   }
   if (!missionOver) {
@@ -49,13 +47,8 @@ export function WinDialog({ lab, level, mission, lesson, isNew, onStay }: Props)
     <Dialog labelledBy="win-title" onClose={onStay}>
       <div className="relative overflow-hidden px-7 py-8 text-center">
         <Panda pose="cheer" className="animate-bob mx-auto w-44 [animation-duration:0.8s]" />
-        <h2 id="win-title" className="mt-3 text-4xl font-black text-strong">{title}</h2>
+        <h2 id="win-title" className="mt-3 text-4xl font-bold text-strong">{title}</h2>
         <p className="mt-2 mb-5 text-lg">{text}</p>
-        {isNew && (
-          <p className="mb-6 inline-flex items-center gap-2 rounded-full bg-deep px-5 pt-2.5 pb-1.5 font-display text-xl font-extrabold text-white">
-            <Icon name="star" className="text-accent" /> 5 new stars
-          </p>
-        )}
         <div className="flex flex-wrap justify-center gap-3.5">
           <Link data-autofocus to={next.to} className={primaryButton}>
             {next.label} <Icon name="next" />

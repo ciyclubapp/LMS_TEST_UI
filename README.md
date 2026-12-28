@@ -15,24 +15,31 @@ npm run dev
 | --- | --- |
 | `/labs` | Lab cards, with lessons done out of the total. Locked labs show too. |
 | `/labs/python` | The levels of a lab, as a staircase |
-| `/labs/python/2` | The missions of a level (12 to 20), as a road |
+| `/labs/python/2` | The missions of a level (12 to 20), on a circuit line |
 | `/labs/python/2/9` | The lessons of a mission |
 | `/labs/python/2/9/3` | A lesson: Python editor, Scratch blocks or quiz |
-| `/labs/python/studio` | A free place to code. Scratch has one too. |
-| `/progress` | Progress and badges |
 
-The dark bar at the bottom links to every screen and changes the panda's mood. It belongs to the preview, and students will not see it.
+## The brand
+
+Keep these the same on every screen, so it always feels like CIY Club.
+
+- **Colours:** blue from the logo (`#1b9fd4`), ink (`#0d2233`), white and sunny yellow (`#ffcf33`). They are in `src/index.css`.
+- **Yellow** means "press this" or "you are here". It is also the panda's scarf.
+- **Lab colours** show which lab the student is in. They never change the top bar or the buttons.
+- **Letters:** Fredoka for headings and buttons, Nunito for reading, Fira Code for code.
+- **Circuit lines** from the logo: behind the welcome, and as the line that joins the missions.
+- **Pixel the panda** always looks the same, and speaks in short, kind sentences.
 
 ## Where things are
 
 - `src/StudentPortal.tsx`: the portal. The LMS uses this.
 - `src/preview/`: runs the portal with sample data. The LMS does not need it.
-- `src/data/`: labs, colours, missions, lessons, badges and the sample student.
+- `src/data/`: labs, colours, missions, lessons and the sample student.
 - `src/screens/`, `src/components/`: what is on the page.
 - `src/python/`: the Python editor. Python runs in the browser with Skulpt.
 - `src/scratch/`: the Scratch-style blocks (made with Blockly) and the stage.
 
-Each lab has six colours in `src/data/labs.ts`. Every screen of that lab takes its colours from there.
+Each lab has five colours in `src/data/labs.ts`. The screens of that lab take their lab colour from there.
 
 Lessons are samples. Only Python level 2 mission 9 and Scratch level 1 mission 3 are written in full. The others are made from a pattern in `src/data/curriculum.ts`.
 
@@ -60,4 +67,4 @@ GitHub Pages publishes this branch, with no workflow file. The page at the top o
 
 ## Licences
 
-Skulpt (MIT, and PSF for its Python library), Blockly (Apache 2.0), CodeMirror (MIT). The fonts Grandstander, Nunito and Fira Code use the SIL Open Font Licence. The panda and the lab pictures are original drawings.
+Skulpt (MIT, and PSF for its Python library), Blockly (Apache 2.0), CodeMirror (MIT). The fonts Fredoka, Nunito and Fira Code use the SIL Open Font Licence. The panda and the lab pictures are original drawings.

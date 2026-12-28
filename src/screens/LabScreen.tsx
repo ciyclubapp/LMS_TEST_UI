@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { crumb, primaryButton } from '../components/buttons';
+import { crumb } from '../components/buttons';
+import { Circuit } from '../components/Circuit';
 import { Icon } from '../components/Icon';
 import { Panda } from '../components/Panda';
 import { ProgressBar } from '../components/ProgressBar';
@@ -14,7 +15,7 @@ import { usePortal } from '../state/progress';
 /** Height of each step on wide screens. The panda stands on top of it. */
 const stepHeight = (i: number) => 236 + i * 56;
 
-/** The levels of a lab as a staircase that Pixel climbs. On small screens the steps go down the page. */
+/** The levels of a lab as a staircase. Pixel stands on the student's level. On small screens the steps go down the page. */
 export function LabScreen({ lab }: { lab: Lab & { id: OpenLabId } }) {
   const portal = usePortal();
   const navigate = useNavigate();
@@ -39,31 +40,24 @@ export function LabScreen({ lab }: { lab: Lab & { id: OpenLabId } }) {
 
   return (
     <div className="relative flex flex-1 flex-col overflow-hidden">
-      <svg viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true" className="absolute inset-0 size-full fill-lab opacity-15 max-lg:hidden">
-        <path d="M0 330Q160 230 330 300T660 210T980 120T1200 90V500H0z" />
-        <path d="M0 420Q240 320 480 380T900 240T1200 200V500H0z" />
-      </svg>
+      <Circuit className="text-lab/20 max-lg:hidden" />
 
       <div className="wrap relative z-10 pt-3 lg:pointer-events-none">
         <div className="max-w-xl lg:pointer-events-auto">
           <Link to={paths.labs} className={crumb}>
             <Icon name="back" /> All labs
           </Link>
-          <h1 className="text-[clamp(36px,5vw,60px)] font-black text-strong">{lab.name}</h1>
+          <h1 className="text-[clamp(36px,5vw,60px)] font-bold text-strong">{lab.name}</h1>
           <p className="mt-2 text-lg">{lab.line}</p>
-          <div className="my-4 flex items-center gap-3 font-display text-lg font-extrabold text-strong">
-            <span>{done} of {total} lessons</span>
+          <div className="my-4 flex items-center gap-3 font-display text-lg font-bold text-strong">
+            <span>{done} of {total} lessons done</span>
             <ProgressBar done={done} total={total} fill="bg-lab" className="max-w-72 flex-1" />
           </div>
-          <Link to={paths.studio(lab.id)} className={primaryButton}>
-            <Icon name={lab.id === 'python' ? 'code' : 'make'} />
-            {lab.id === 'python' ? 'Open the code studio' : 'Open the block studio'}
-          </Link>
         </div>
       </div>
 
       <ol
-        className="relative mt-auto flex flex-col pt-10 lg:-mt-52 lg:grid lg:flex-1 lg:grid-flow-col lg:auto-cols-fr lg:items-end lg:pt-44"
+        className="relative mt-auto flex flex-col pt-10 lg:-mt-38 lg:grid lg:flex-1 lg:grid-flow-col lg:auto-cols-fr lg:items-end lg:pt-44"
         onPointerLeave={() => setAt(current)}
       >
         {lab.levels.map((level, i) => {
@@ -94,14 +88,14 @@ export function LabScreen({ lab }: { lab: Lab & { id: OpenLabId } }) {
                   '--height': `${stepHeight(i)}px`,
                   animationDelay: shaking === n ? undefined : `${i * 90}ms`,
                   background: `color-mix(in oklab, var(--step), var(--deep) ${i * 22}%)`,
-                  borderColor: `color-mix(in oklab, var(--accent), var(--step) ${i * 10}%)`,
+                  borderColor: open ? 'var(--accent)' : 'color-mix(in oklab, var(--step), #fff 45%)',
                 } as CSSProperties}
               >
-                <span className="flex items-center gap-3 font-display text-6xl/none font-black">
+                <span className="flex items-center gap-3 font-display text-6xl/none font-bold">
                   {n}
                   {lessonsDone >= lessons ? <Icon name="check" className="size-9" /> : !open && <Icon name="lock" className="size-7" />}
                 </span>
-                <span className="font-display text-2xl/tight font-extrabold">{level.name}</span>
+                <span className="font-display text-2xl/tight font-bold">{level.name}</span>
                 <span className="text-[15px]/snug">{level.goal}</span>
                 <span className="text-[15px] font-extrabold">
                   {lab.missionCounts[i]} missions, {open ? `${lessonsDone} of ${lessons}` : lessons} lessons
